@@ -30,3 +30,35 @@ string decimalToBinary(int num) {
     }
     return result;
 }
+//  Function 2: Binary to Decimal 
+int binaryToDecimal(long long binary) {
+    int decimal = 0;
+    int i = 0;
+    
+    while (binary != 0) {
+        int remainder = binary % 10;
+        decimal = decimal + remainder * pow(2, i);
+        binary = binary / 10;
+        i++;
+    }
+    
+    return decimal;
+}
+
+// Function 3: Decimal to Hexadecimal 
+string decimalToHex(int num) {
+    if (num == 0) {
+        return "0";
+    }
+    
+    char hexDigits[16] = {'0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'};
+    string hex = "";
+    
+    while (num > 0) {
+        int remainder = num % 16;
+        hex = hexDigits[remainder] + hex;
+        num = num / 16;
+    }
+    
+    return hex;
+}
