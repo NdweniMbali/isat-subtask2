@@ -109,3 +109,75 @@ void showMenu() {
     cout << "5. Demo (Generate and convert random integers to binary)" << endl;
     cout << "6. Exit" << endl;
 }
+// Main Program 
+int main() {
+    srand(time(0));
+    
+    int choice;
+    
+    do {
+        showMenu();
+        cout << "Enter your choice (1-6): ";
+        cin >> choice;
+        
+        if (choice == 1) {
+            int decimal;
+            cout << "Enter a decimal number: ";
+            cin >> decimal;
+            cout << "Binary representation: " << decimalToBinary(decimal) << endl;
+        }
+        else if (choice == 2) {
+            long long binary;
+            cout << "Enter a binary number: ";
+            cin >> binary;
+            
+            // Check if binary is valid (only 0 and 1)
+            long long temp = binary;
+            bool valid = true;
+            while (temp > 0) {
+                int digit = temp % 10;
+                if (digit != 0 && digit != 1) {
+                    valid = false;
+                    break;
+                }
+                temp = temp / 10;
+            }
+            
+            if (valid == true) {
+                cout << "Decimal representation: " << binaryToDecimal(binary) << endl;
+            } else {
+                cout << "Invalid binary number. Only 0 and 1 are allowed." << endl;
+            }
+        }
+        else if (choice == 3) {
+            string hex;
+            cout << "Enter a hexadecimal number: ";
+            cin >> hex;
+            
+            int result = hexToDecimal(hex);
+            if (result == -1) {
+                cout << "Invalid hexadecimal number." << endl;
+            } else {
+                cout << "Decimal representation: " << result << endl;
+            }
+        }
+        else if (choice == 4) {
+            int decimal;
+            cout << "Enter a decimal number: ";
+            cin >> decimal;
+            cout << "Hexadecimal representation: " << decimalToHex(decimal) << endl;
+        }
+        else if (choice == 5) {
+            demo();
+        }
+        else if (choice == 6) {
+            cout << "Exiting the program." << endl;
+        }
+        else {
+            cout << "Invalid choice. Please select a number between 1 and 6." << endl;
+        }
+        
+    } while (choice != 6);
+    
+    return 0;
+}
